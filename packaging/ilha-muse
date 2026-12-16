@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Manda um comando para a ponte do Muse (bom para atalho de teclado).
+#   ilha-muse falar | pronto | parar | pular | "hey on|off" | "direto on|off" | msg <texto>
+#   ilha-muse tela [pergunta] | colar [pergunta] | copiar | repetir | limpar
+#   ilha-muse voz <pf_dora|pm_alex|pm_santa> | velocidade <0.5-2> | "sons on|off" | "falar_texto on|off"
+set -euo pipefail
+[ $# -ge 1 ] || { sed -n '2,5p' "$0"; exit 2; }
+SOCK="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/muse-ponte.sock"
+[ -S "$SOCK" ] || { echo "A ponte do Muse não está rodando (systemctl --user start muse-ponte)." >&2; exit 1; }
+# Quebras de linha viram espaço: a ponte lê um comando por linha.
+exec python3 -I -c 'import socket,sys; s=socket.socket(socket.AF_UNIX); s.connect(sys.argv[1]); s.sendall((" ".join(" ".join(sys.argv[2:]).split())+"\n").encode())' "$SOCK" "$@"

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=Ilha do Muse
+Comment=O bonequinho do Muse no painel: ouve, fala e mostra o que está fazendo
+Type=Application
+Exec=cosmic-applet-muse
+Terminal=false
+Categories=COSMIC;
+Keywords=COSMIC;Applet;Muse;
+Icon=audio-input-microphone-symbolic
+NoDisplay=true
+X-CosmicApplet=true
+X-HostWaylandDisplay=true
+X-CosmicHoverPopup=Auto

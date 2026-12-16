@@ -1,0 +1,12 @@
+[Unit]
+Description=Ponte do Muse para a ilha do painel (voz, texto e ações)
+After=pipewire.service pipewire-pulse.service graphical-session.target
+
+[Service]
+ExecStart="%h/.local/share/ilha-muse/venv/bin/python" "%h/.local/share/ilha-muse/ponte/muse_ponte.py"
+UMask=0077
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

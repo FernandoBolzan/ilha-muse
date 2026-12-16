@@ -1,0 +1,1 @@
+musegadget[voice] @ https://github.com/facebookincubator/muse-gadget-sdk/archive/799c86f2ef4785d2f6da577400b65825ae059af3.tar.gz#subdirectory=linux

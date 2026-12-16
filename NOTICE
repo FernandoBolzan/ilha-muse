@@ -1,0 +1,9 @@
+Ilha do Muse
+
+assets/jollybot.bin is derived from esp32/avatar/happy_anim.c in the Muse Gadget SDK.
+Copyright (c) Meta Platforms, Inc. and affiliates.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+https://github.com/facebookincubator/muse-gadget-sdk/blob/799c86f2ef4785d2f6da577400b65825ae059af3/esp32/avatar/happy_anim.c
+
+Modifications: tools/gerar_avatar.py converts the C frame data to an indexed
+binary format with an RGBA palette and a transparent background.
